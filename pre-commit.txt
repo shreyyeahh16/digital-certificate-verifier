@@ -1,0 +1,13 @@
+#!/bin/sh
+# Block commits that contain console.log() in staged .js files
+
+STAGED_JS=$(git diff --cached --name-only --diff-filter=ACM | grep '\.js$')
+
+if [ -n "$STAGED_JS" ]; then
+  if grep -n "console\.log(" $STAGED_JS; then
+    echo "ERROR: Commit blocked. Remove console.log() statements before committing."
+    exit 1
+  fi
+fi
+
+exit 0
