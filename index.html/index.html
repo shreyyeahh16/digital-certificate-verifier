@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Certificate Verification System</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
   <div class="container">
     <h1>Digital Certificate Verification System</h1>
+
     <section id="issue-section">
-      <h2>Issue Certificate</h2>
+      <h2>1. Issue New Certificate</h2>
       <form id="cert-form">
         <input type="text" id="recipient" placeholder="Recipient Name" required />
         <input type="text" id="course" placeholder="Course / Event Name" required />
@@ -17,8 +20,21 @@
         <button type="submit">Generate Certificate & ID</button>
       </form>
       <div id="issued-output"></div>
+      <div id="qrcode" style="margin-top: 16px;"></div>
+    </section>
+
+    <hr style="margin: 28px 0; border-color: #2c3e5a;" />
+
+    <section id="verify-section">
+      <h2>2. Verify Certificate</h2>
+      <form id="verify-form">
+        <input type="text" id="verify-id" placeholder="Enter Certificate ID (e.g. CERT-2026-001)" required />
+        <button type="submit">Verify Certificate</button>
+      </form>
+      <div id="verify-result" style="margin-top: 16px;"></div>
     </section>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
