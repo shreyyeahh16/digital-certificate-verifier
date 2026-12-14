@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CertiVerify — Digital Certificate Verification System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">CV</div>
+        <div>
+          <h1>CertiVerify</h1>
+          <p class="subtitle">Digital Certificate Verification System</p>
+        </div>
+      </div>
+      <div class="badge-pill">
+        <span class="dot"></span> System Online
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="issue-tab">
+        <span>＋</span> Issue Certificate
+      </button>
+      <button class="tab-btn" data-tab="verify-tab">
+        <span>✓</span> Verify Certificate
+      </button>
+      <button class="tab-btn" data-tab="registry-tab">
+        <span>☰</span> Issued Registry <span id="count-badge" class="mini-badge">0</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: ISSUE CERTIFICATE -->
+    <section id="issue-tab" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Issue New Certificate</h2>
+          <p class="card-desc">Fill in the details below to generate a unique Certificate ID and QR code.</p>
+
+          <form id="cert-form">
+            <label for="recipient">Recipient Full Name</label>
+            <input type="text" id="recipient" placeholder="e.g. Aarav Sharma" required />
+
+            <label for="course">Course / Event Name</label>
+            <input type="text" id="course" placeholder="e.g. Git & GitHub Workshop" required />
+
+            <div class="form-row">
+              <div>
+                <label for="issuer">Issued By</label>
+                <input type="text" id="issuer" placeholder="e.g. KSIT Dept. of CSE" value="KSIT Dept. of CSE" required />
+              </div>
+              <div>
+                <label for="issue-date">Issue Date</label>
+                <input type="date" id="issue-date" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Generate Certificate & QR Code
+            </button>
+          </form>
+        </div>
+
+        <div class="card preview-card">
+          <h2>Live Certificate Preview</h2>
+          <div id="issued-placeholder" class="empty-state">
+            <div class="empty-icon">🎓</div>
+            <p>Submit the form to generate a verified digital certificate and scannable QR code.</p>
+          </div>
+
+          <div id="cert-preview" class="cert-card hidden">
+            <div class="cert-header">
+              <span class="cert-seal">★ VERIFIED</span>
+              <span id="prev-id" class="cert-id-tag">CERT-2026-0000</span>
+            </div>
+            <p class="cert-small">This certifies that</p>
+            <h3 id="prev-name" class="cert-name">Recipient Name</h3>
+            <p class="cert-small">has successfully completed</p>
+            <p id="prev-course" class="cert-course">Course Name</p>
+            <div class="cert-footer">
+              <div>
+                <p class="cert-meta-label">ISSUED BY</p>
+                <p id="prev-issuer" class="cert-meta-val">Organization</p>
+                <p class="cert-meta-label" style="margin-top:8px;">DATE</p>
+                <p id="prev-date" class="cert-meta-val">YYYY-MM-DD</p>
+              </div>
+              <div id="qrcode" class="qr-box"></div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="copy-id-btn" class="btn btn-secondary">Copy ID</button>
+              <button type="button" id="print-cert-btn" class="btn btn-accent">Print / Save PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VERIFY CERTIFICATE -->
+    <section id="verify-tab" class="tab-panel">
+      <div class="card verify-card">
+        <h2>Verify a Certificate</h2>
+        <p class="card-desc">Enter the unique Certificate ID to instantly check its authenticity.</p>
+
+        <form id="verify-form" class="verify-bar">
+          <input type="text" id="verify-id" placeholder="Enter ID (e.g. CERT-2026-001)" required />
+          <button type="submit" class="btn btn-primary">Verify Now</button>
+        </form>
+
+        <div class="quick-try">
+          <span>Try sample ID:</span>
+          <button type="button" class="chip-btn" id="try-sample-btn">CERT-2026-001</button>
+        </div>
+
+        <div id="verify-result"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REGISTRY -->
+    <section id="registry-tab" class="tab
