@@ -1,0 +1,30 @@
+name: Project Quality Check
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          for file in index.html style.css script.js README.md; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+          echo "All core files present."
+
+      - name: Check JS syntax
+        run: node --check script.js
+
+      - name: Validate certificates.json
+        run: node -e "JSON.parse(require('fs').readFileSync('certificates.json','utf8')); console.log('JSON is valid');"
