@@ -26,7 +26,7 @@ A lightweight web platform to issue and verify digital certificates using a uniq
 
 \- \*\*Rakshithashree.K:\*\* `feat/qr-and-styling` — Responsive dark-theme UI styling (`style.css`)
 
-\- \*\*Shravya M:\*\* `chore/ci-hooks-docs` — GitHub Actions CI workflow, pre-commit hook, and documentation (`README.md`)
+\- \*\*Shravya.M:\*\* `chore/ci-hooks-docs` — GitHub Actions CI workflow, pre-commit hook, and documentation (`README.md`)
 
 
 
